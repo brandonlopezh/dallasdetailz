@@ -77,7 +77,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     services: {
       heading: "Service you can trust",
-      disclaimer: "Prices shown are final, we accept Zelle and Cash only.",
+      disclaimer: "Prices shown are final, we accept cash only.",
       swipeHint: "Swipe to compare →",
       bookThis: "Book this",
       wantThis: "I want this service",
@@ -123,7 +123,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         },
         {
           q: "How do I pay?",
-          a: "We accept Zelle and Cash only. Prices shown are final, no deposit required to book.",
+          a: "We accept cash only. Prices shown are final, no deposit required to book.",
         },
         {
           q: "What areas do you serve?",
@@ -181,7 +181,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     services: {
       heading: "Servicio en el que puedes confiar",
-      disclaimer: "Los precios mostrados son finales, aceptamos solo Zelle y efectivo.",
+      disclaimer: "Los precios mostrados son finales, aceptamos solo efectivo.",
       swipeHint: "Desliza para comparar →",
       bookThis: "Reservar esto",
       wantThis: "Quiero este servicio",
@@ -227,7 +227,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         },
         {
           q: "¿Cómo pago?",
-          a: "Aceptamos solo Zelle y efectivo. Los precios mostrados son finales, no se requiere depósito para reservar.",
+          a: "Aceptamos solo efectivo. Los precios mostrados son finales, no se requiere depósito para reservar.",
         },
         {
           q: "¿Qué zonas cubren?",

@@ -122,7 +122,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
         </p>
 
         <footer className="mt-8 border-t border-neutral-300 pt-4 text-xs text-neutral-600">
-          <p>We accept Zelle and cash only.</p>
+          <p>We accept cash only.</p>
           <p className="mt-1">Thank you for choosing Dallas Detailz!</p>
         </footer>
       </article>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { patchBooking } from "./patchBooking";
 
-/** Flips a booking between unpaid and paid (payment is taken in person, Zelle or cash). */
+/** Flips a booking between unpaid and paid (payment is taken in person, cash). */
 export default function PaymentToggle({ id, paid }: { id: string; paid: boolean }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
