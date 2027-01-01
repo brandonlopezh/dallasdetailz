@@ -9,8 +9,8 @@ const TIERS: CustomerTier[] = ["sedan", "mid_suv", "large_suv"];
 const money = (n: number) => `$${Math.round(n)}`;
 
 /**
- * Full price of every package for every vehicle size, with the math under it
- * ($65 + $10), shown in the "New pricing" popup. Prices come from the catalog, so they match the booking form.
+ * Full price of every package for every vehicle size, shown in the "New
+ * pricing" popup. Prices come from the catalog, so they match the booking form.
  */
 export default function PriceChart({ services, label }: { services: Service[]; label: string }) {
   const { lang, t, serviceTranslations } = useLanguage();
@@ -43,8 +43,6 @@ export default function PriceChart({ services, label }: { services: Service[]; l
               </th>
               {columns.map((s) => {
                 const price = s.pricing.find((p) => p.tier === tier)?.price;
-                const base = s.pricing.find((p) => p.tier === "sedan")?.price;
-                const extra = price !== undefined && base !== undefined ? price - base : 0;
                 return (
                   <td
                     key={s.id}
@@ -53,11 +51,6 @@ export default function PriceChart({ services, label }: { services: Service[]; l
                     }`}
                   >
                     {price === undefined ? "–" : money(price)}
-                    {base !== undefined && extra > 0 && (
-                      <span className="block whitespace-nowrap font-sans text-[11px] font-normal text-muted sm:text-xs">
-                        {money(base)} + {money(extra)}
-                      </span>
-                    )}
                   </td>
                 );
               })}
