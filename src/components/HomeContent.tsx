@@ -108,7 +108,7 @@ export default function HomeContent({ services }: HomeContentProps) {
               className="tap shrink-0 cursor-pointer font-semibold text-link hover:text-ink"
             >
               <span className="block border-l border-border py-1.5 pl-3 underline underline-offset-4 sm:pl-4">
-                {t.services.newPricing} <span aria-hidden="true">+</span>
+                {t.services.newPricing}
               </span>
             </button>
           </div>
