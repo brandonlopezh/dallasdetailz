@@ -6,16 +6,17 @@ import { memo } from "./memo";
  * Dollars added to a package's starting price for bigger vehicles. The prices
  * in the database (and /admin/website) are the starting price: coupes, sedans
  * and 2-door trucks. Every price shown or charged comes from getServices(),
- * which adds these. The same amounts apply to every package.
+ * which adds these. The full package has its own amounts.
  */
 const SIZE_SURCHARGE: Record<VehicleTier, number> = { sedan: 0, mid_suv: 5, large_suv: 10, xl: 10 };
+const FULL_SIZE_SURCHARGE: Record<VehicleTier, number> = { sedan: 0, mid_suv: 10, large_suv: 15, xl: 15 };
 
 function withSizePricing(services: Service[]): Service[] {
   return services.map((s) => ({
     ...s,
     pricing: s.pricing.map((p) => ({
       ...p,
-      price: p.price + SIZE_SURCHARGE[p.tier],
+      price: p.price + (s.category === "full" ? FULL_SIZE_SURCHARGE : SIZE_SURCHARGE)[p.tier],
     })),
   }));
 }

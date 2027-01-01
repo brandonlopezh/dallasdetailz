@@ -7,6 +7,7 @@ import CarWashPattern from "./CarWashPattern";
 import InstagramFeed from "./InstagramFeed";
 import Faq from "./Faq";
 import HeroReel from "./HeroReel";
+import PriceChart from "./PriceChart";
 import ServiceDetailsDialog from "./ServiceDetailsDialog";
 import InstagramIcon from "./icons/InstagramIcon";
 import MessageIcon from "./icons/MessageIcon";
@@ -65,6 +66,7 @@ export default function HomeContent({ services }: HomeContentProps) {
   const { lang, t, contact, serviceTranslations, parts } = useLanguage();
   const { open: openBooking } = useBookingModal();
   const [detailsId, setDetailsId] = useState<string | null>(null);
+  const [pricingOpen, setPricingOpen] = useState(false);
   // The Full Detail package is Exterior + Interior, so its popup lists both
   // services' checklists under their own names.
   const fullDetailGroups = (id: string) => {
@@ -90,9 +92,19 @@ export default function HomeContent({ services }: HomeContentProps) {
           <h2 className="text-center font-[family-name:var(--font-display)] text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
             {t.services.heading}
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-center text-muted">{t.services.disclaimer}</p>
+          <p className="mx-auto mt-2 max-w-xl text-balance text-center text-muted">{t.services.disclaimer}</p>
+          <div className="text-center">
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setPricingOpen(true)}
+              className="tap cursor-pointer px-3 font-semibold text-link underline underline-offset-4 hover:text-ink"
+            >
+              {t.services.newPricing} <span aria-hidden="true">+</span>
+            </button>
+          </div>
           <p className="mt-1 text-center text-xs text-muted sm:hidden">{t.services.swipeHint}</p>
-          <div className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
+          <div className="no-scrollbar mt-2 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
             {[...services]
               .sort((a, b) => Number(b.category === "full") - Number(a.category === "full"))
               .map((s) => {
@@ -113,8 +125,8 @@ export default function HomeContent({ services }: HomeContentProps) {
               const valueLine =
                 isBestDeal && FULL_DETAIL_VALUE > priceFrom(s)
                   ? lang === "es"
-                    ? `¡Un valor de ${money(FULL_DETAIL_VALUE)} por la mitad del precio!`
-                    : `A ${money(FULL_DETAIL_VALUE)} value for half the price!`
+                    ? `Un valor de ${money(FULL_DETAIL_VALUE)}, desde ${money(priceFrom(s))}.`
+                    : `A ${money(FULL_DETAIL_VALUE)} value, starting at ${money(priceFrom(s))}.`
                   : null;
               return (
                 <div
@@ -493,6 +505,16 @@ export default function HomeContent({ services }: HomeContentProps) {
           closeLabel={t.services.close}
           onClose={() => setDetailsId(null)}
         />
+      )}
+      {pricingOpen && (
+        <ServiceDetailsDialog
+          title={t.services.newPricing}
+          heading={t.services.sizeHeading}
+          closeLabel={t.services.close}
+          onClose={() => setPricingOpen(false)}
+        >
+          <PriceChart services={services} label={t.services.sizeHeading} />
+        </ServiceDetailsDialog>
       )}
     </>
   );

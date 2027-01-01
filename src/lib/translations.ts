@@ -33,6 +33,9 @@ export interface Translations {
   services: {
     heading: string;
     startingAt: string;
+    sizeHeading: string;
+    newPricing: string;
+    vehicle: string;
     disclaimer: string;
     swipeHint: string;
     bookThis: string;
@@ -79,8 +82,11 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     services: {
       heading: "Service you can trust",
       startingAt: "Starting at",
+      sizeHeading: "Price by vehicle size",
+      newPricing: "New pricing",
+      vehicle: "Vehicle",
       disclaimer:
-        "Starting prices are for coupes, sedans and 2-door trucks. Mid-size SUVs and 4-door trucks are $5 more, full-size SUVs $10 more. Prices effective January 1, 2027. We accept cash only.",
+        "Prices effective January 1, 2027. We accept cash only.",
       swipeHint: "Swipe to compare →",
       bookThis: "Book this",
       wantThis: "I want this service",
@@ -185,8 +191,11 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     services: {
       heading: "Servicio en el que puedes confiar",
       startingAt: "Desde",
+      sizeHeading: "Precio según el tamaño del vehículo",
+      newPricing: "Nuevos precios",
+      vehicle: "Vehículo",
       disclaimer:
-        "Los precios iniciales son para cupés, sedanes y pickups de 2 puertas. Las SUV medianas y pickups de 4 puertas cuestan $5 más y las SUV grandes $10 más. Precios vigentes desde el 1 de enero de 2027. Aceptamos solo efectivo.",
+        "Precios vigentes desde el 1 de enero de 2027. Aceptamos solo efectivo.",
       swipeHint: "Desliza para comparar →",
       bookThis: "Reservar esto",
       wantThis: "Quiero este servicio",

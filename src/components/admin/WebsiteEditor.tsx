@@ -296,7 +296,7 @@ export default function WebsiteEditor({ live, defaults, parts: initialParts, ser
         <div className="space-y-6">
           <div>
             <h2 className="font-bold">Packages &amp; prices</h2>
-            <p className="mt-1 text-xs text-muted">Starting price, for coupes, sedans and 2-door trucks. Every package adds $5 for mid-size SUVs and 4-door trucks, $10 for full-size SUVs.</p>
+            <p className="mt-1 text-xs text-muted">Starting price, for coupes, sedans and 2-door trucks. Mid-size SUVs and 4-door trucks add $5 (Full Detail: $10). Full-size SUVs add $10 (Full Detail: $15).</p>
             <div className="mt-3 space-y-3">
               {svc.map((s) => (
                 <div key={s.id} className={card}>
