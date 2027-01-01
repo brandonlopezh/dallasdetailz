@@ -49,20 +49,14 @@ export interface BusinessSettings {
   timezone: string;
 }
 
-/** UI-facing vehicle tiers, trucks-first (PRD §5.1 / §7.3.6). */
-export const VEHICLE_TIERS: {
-  id: VehicleTier;
-  label: string;
-  hint: string;
-  isDefault?: boolean;
-}[] = [
-  { id: "sedan", label: "Sedan / Coupe", hint: "Cars, small crossovers" },
-  {
-    id: "mid_suv",
-    label: "Mid SUV / Truck",
-    hint: "RAV4, F-150, mid-size pickups",
-    isDefault: true,
-  },
-  { id: "large_suv", label: "Large SUV / 3-Row", hint: "Tahoe, Suburban, Armada" },
-  { id: "xl", label: "XL / Lifted", hint: "Lifted trucks, dually, oversized" },
+/** Vehicle sizes as the operators see them (customer wording is in booking-translations). */
+export const VEHICLE_TIERS: { id: VehicleTier; label: string }[] = [
+  { id: "sedan", label: "Coupe / Sedan / 2-door truck" },
+  { id: "mid_suv", label: "Mid-size SUV / 4-door truck" },
+  { id: "large_suv", label: "Full-size SUV" },
+  { id: "xl", label: "XL / Lifted" },
 ];
+
+export const TIER_LABEL = Object.fromEntries(
+  VEHICLE_TIERS.map((t) => [t.id, t.label]),
+) as Record<VehicleTier, string>;

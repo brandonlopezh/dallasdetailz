@@ -186,6 +186,11 @@ export default function HomeContent({ services }: HomeContentProps) {
                       )}
                     </div>
                     <div className="mt-5 flex flex-col items-start gap-3">
+                      {s.pricing.some((p) => p.price > priceFrom(s)) && (
+                        <span className="-mb-3 text-sm font-semibold text-muted">
+                          {t.services.startingAt}
+                        </span>
+                      )}
                       <span
                         className={`font-[family-name:var(--font-display)] font-extrabold ${isBestDeal ? "text-5xl" : "text-3xl"}`}
                       >

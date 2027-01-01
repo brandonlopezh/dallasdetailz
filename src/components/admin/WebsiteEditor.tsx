@@ -296,7 +296,7 @@ export default function WebsiteEditor({ live, defaults, parts: initialParts, ser
         <div className="space-y-6">
           <div>
             <h2 className="font-bold">Packages &amp; prices</h2>
-            <p className="mt-1 text-xs text-muted">One price per package, used for every vehicle size.</p>
+            <p className="mt-1 text-xs text-muted">Starting price, for coupes, sedans and 2-door trucks. Every package adds $5 for mid-size SUVs and 4-door trucks, $10 for full-size SUVs.</p>
             <div className="mt-3 space-y-3">
               {svc.map((s) => (
                 <div key={s.id} className={card}>
@@ -306,7 +306,7 @@ export default function WebsiteEditor({ live, defaults, parts: initialParts, ser
                       <input className={input} value={s.name} onChange={(e) => setService(s.id, { name: e.target.value })} />
                     </label>
                     <label className="text-sm">
-                      <span className="text-muted">Price ($)</span>
+                      <span className="text-muted">Starting price ($)</span>
                       <input
                         type="number"
                         min={0}

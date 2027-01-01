@@ -10,7 +10,7 @@ import { escapeHtml, sendEmail } from "@/lib/email";
 import { getNotifyEmails } from "@/lib/notify-emails";
 import { NEAR_RADIUS_MI, lookupAddress } from "@/lib/distance";
 import { looksLikeStreetAddress } from "@/lib/address";
-import type { VehicleTier } from "@/lib/types";
+import { TIER_LABEL, type VehicleTier } from "@/lib/types";
 import { verifyTurnstile } from "@/lib/turnstile";
 
 const bodySchema = z.object({
@@ -296,7 +296,7 @@ export async function POST(req: NextRequest) {
       total,
       customer_notes: b.notes ?? null,
       internal_notes:
-        [distanceFlag, nameFlag, `Consent to be contacted accepted ${new Date().toISOString()}`]
+        [distanceFlag, nameFlag, `Vehicle size picked: ${TIER_LABEL[b.tier]}.`, `Consent to be contacted accepted ${new Date().toISOString()}`]
           .filter(Boolean)
           .join("\n"),
     })
@@ -340,8 +340,13 @@ export async function POST(req: NextRequest) {
     minute: "2-digit",
   }).format(start);
 
-  const vehicleLabel =
-    [b.vehicle?.year, b.vehicle?.make, b.vehicle?.model].filter(Boolean).join(" ") || null;
+  // Includes the size the customer picked, since it sets the price.
+  const vehicleLabel = [
+    [b.vehicle?.year, b.vehicle?.make, b.vehicle?.model].filter(Boolean).join(" "),
+    `(${TIER_LABEL[b.tier]})`,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   // Recipients are managed in /admin/website → Request emails.
   const emailJob = async () =>

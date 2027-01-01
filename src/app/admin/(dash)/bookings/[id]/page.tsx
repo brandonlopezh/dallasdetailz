@@ -1,3 +1,4 @@
+import { TIER_LABEL } from "@/lib/types";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireBookingsAccess } from "@/lib/admin-guard";
@@ -9,13 +10,6 @@ import PaymentToggle from "@/components/admin/PaymentToggle";
 import { formatInTz, DAY_OPTS, TIME_OPTS } from "@/lib/tz";
 
 export const dynamic = "force-dynamic";
-
-const TIER_LABEL: Record<string, string> = {
-  sedan: "Sedan / Coupe",
-  mid_suv: "Mid SUV / Truck",
-  large_suv: "Large SUV / 3-Row",
-  xl: "XL / Lifted",
-};
 
 /** Emoji in a fixed box so Call / Text / Navigate icons are the same size and stay in color. */
 function Emoji({ children }: { children: string }) {

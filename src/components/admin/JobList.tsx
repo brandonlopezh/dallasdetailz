@@ -1,16 +1,10 @@
+import { TIER_LABEL } from "@/lib/types";
 import Link from "next/link";
 import CancelAppointment from "./CancelAppointment";
 import type { AdminBooking } from "@/lib/admin-bookings";
 import { STATUS_COLOR, STATUS_LABEL, vehicleLabel } from "@/lib/admin-bookings";
 import { formatInTz, TIME_OPTS, DAY_OPTS } from "@/lib/tz";
 import type { BookingStatus } from "@/lib/types";
-
-const TIER_LABEL: Record<string, string> = {
-  sedan: "Sedan",
-  mid_suv: "Mid SUV / Truck",
-  large_suv: "Large SUV",
-  xl: "XL / Lifted",
-};
 
 export function StatusBadge({ status }: { status: BookingStatus }) {
   return (

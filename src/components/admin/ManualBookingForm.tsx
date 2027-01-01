@@ -17,6 +17,8 @@ export default function ManualBookingForm({ services, tz }: { services: Service[
   const [status, setStatus] = useState("confirmed");
   const [source, setSource] = useState("phone");
   const [notes, setNotes] = useState("");
+  const priceFor = (t: VehicleTier) =>
+    services.find((s) => s.id === serviceId)?.pricing.find((p) => p.tier === t)?.price;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -85,6 +87,7 @@ export default function ManualBookingForm({ services, tz }: { services: Service[
             {VEHICLE_TIERS.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.label}
+                {priceFor(t.id) !== undefined && ` ($${priceFor(t.id)})`}
               </option>
             ))}
           </select>

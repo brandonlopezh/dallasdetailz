@@ -1,4 +1,8 @@
 import type { Lang } from "./translations";
+import type { VehicleTier } from "./types";
+
+/** Sizes customers choose from; "xl" is only used by the operators. */
+export type CustomerTier = Exclude<VehicleTier, "xl">;
 
 // Copy for the booking form (BookingFlow + BookingModal). Kept apart from
 // TRANSLATIONS because it isn't operator-editable from /admin/website.
@@ -18,6 +22,8 @@ export interface BookingText {
   requiredBody: string;
   accessConfirm: string;
   vehicleHeading: string;
+  vehicleSize: string;
+  vehicleSizes: Record<CustomerTier, { label: string; hint: string }>;
   vehicleYear: string;
   vehicleMake: string;
   vehicleModel: string;
@@ -68,7 +74,7 @@ export const BOOKING_TEXT: Record<Lang, BookingText> = {
     back: "Back",
     next: "Continue",
     chooseService: "Choose your service",
-    priceNote: "Prices shown are final. We accept cash only.",
+    priceNote: "Your vehicle's size sets the final price, shown on the next step. Prices effective January 1, 2027. We accept cash only.",
     tbd: "TBD",
     addressLabel: "Service address",
     addressPlaceholder: "Street, city, ZIP",
@@ -78,6 +84,12 @@ export const BOOKING_TEXT: Record<Lang, BookingText> = {
     accessConfirm:
       "I confirm there is outdoor water access and a working power outlet at this address.",
     vehicleHeading: "Your vehicle",
+    vehicleSize: "Vehicle size",
+    vehicleSizes: {
+      sedan: { label: "Coupe, sedan or 2-door truck", hint: "Camry, Mustang, single-cab F-150" },
+      mid_suv: { label: "Mid-size SUV or 4-door truck", hint: "RAV4, Explorer, crew-cab F-150" },
+      large_suv: { label: "Full-size SUV", hint: "Tahoe, Suburban, Expedition" },
+    },
     vehicleYear: "Year",
     vehicleMake: "Make",
     vehicleModel: "Model",
@@ -130,7 +142,7 @@ export const BOOKING_TEXT: Record<Lang, BookingText> = {
     back: "Atrás",
     next: "Continuar",
     chooseService: "Elige tu servicio",
-    priceNote: "Los precios mostrados son finales. Solo aceptamos efectivo.",
+    priceNote: "El tamaño de tu vehículo define el precio final, que verás en el siguiente paso. Precios vigentes desde el 1 de enero de 2027. Solo aceptamos efectivo.",
     tbd: "Por definir",
     addressLabel: "Dirección del servicio",
     addressPlaceholder: "Calle, ciudad, código postal",
@@ -140,6 +152,12 @@ export const BOOKING_TEXT: Record<Lang, BookingText> = {
     accessConfirm:
       "Confirmo que hay acceso a agua en el exterior y un tomacorriente que funciona en esta dirección.",
     vehicleHeading: "Tu vehículo",
+    vehicleSize: "Tamaño del vehículo",
+    vehicleSizes: {
+      sedan: { label: "Cupé, sedán o pickup de 2 puertas", hint: "Camry, Mustang, F-150 de cabina sencilla" },
+      mid_suv: { label: "SUV mediana o pickup de 4 puertas", hint: "RAV4, Explorer, F-150 de doble cabina" },
+      large_suv: { label: "SUV grande", hint: "Tahoe, Suburban, Expedition" },
+    },
     vehicleYear: "Año",
     vehicleMake: "Marca",
     vehicleModel: "Modelo",

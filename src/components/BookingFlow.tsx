@@ -4,21 +4,18 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import type { Service } from "@/lib/types";
 import type { DaySlots } from "@/lib/availability";
-import { BOOKING_TEXT } from "@/lib/booking-translations";
+import { BOOKING_TEXT, type CustomerTier } from "@/lib/booking-translations";
 import { phoneDigits } from "@/lib/phone";
 import { looksLikeStreetAddress, type AddressStatus } from "@/lib/address";
 import { useLanguage } from "./LanguageProvider";
 import TurnstileWidget, { TURNSTILE_ON } from "./TurnstileWidget";
 
-// Simplified flow: no vehicle-tier step, no add-ons. Three flat-price
-// services, address + time, then a request
+// Simplified flow: no add-ons. Three services, address + vehicle (its size
+// sets the price), time, then a request
 // (not an instant confirmation) goes to the brothers for approval.
 const STORAGE_KEY = "dd-booking-v2";
 
-// Pricing is flat across vehicle sizes in the catalog already (every tier
-// prices the same for a given service) — this is just which tier's
-// duration we use to size the calendar slot, since we no longer ask.
-const DEFAULT_TIER = "mid_suv" as const;
+const CUSTOMER_TIERS: CustomerTier[] = ["sedan", "mid_suv", "large_suv"];
 
 // Times are always shown in the shop's timezone, whatever the visitor's
 // device is set to (matches the slot labels the server sends).
@@ -28,6 +25,7 @@ interface Draft {
   serviceId: string | null;
   address: string;
   accessConfirmed: boolean;
+  tier: CustomerTier | null;
   vehicleYear: string;
   vehicleMake: string;
   vehicleModel: string;
@@ -41,6 +39,7 @@ const EMPTY: Draft = {
   serviceId: null,
   address: "",
   accessConfirmed: false,
+  tier: null,
   vehicleYear: "",
   vehicleMake: "",
   vehicleModel: "",
@@ -53,7 +52,7 @@ const EMPTY: Draft = {
 const VEHICLE_YEAR_RE = /^\d{4}$/;
 
 function vehicleComplete(d: Draft) {
-  return VEHICLE_YEAR_RE.test(d.vehicleYear) && !!d.vehicleMake.trim() && !!d.vehicleModel.trim();
+  return !!d.tier && VEHICLE_YEAR_RE.test(d.vehicleYear) && !!d.vehicleMake.trim() && !!d.vehicleModel.trim();
 }
 
 function Req() {
@@ -119,7 +118,7 @@ export default function BookingFlow({
   }, []);
 
   const service = services.find((s) => s.id === draft.serviceId) ?? null;
-  const pricing = service?.pricing.find((p) => p.tier === DEFAULT_TIER) ?? null;
+  const pricing = service?.pricing.find((p) => p.tier === draft.tier) ?? null;
 
   const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
 
@@ -138,7 +137,7 @@ export default function BookingFlow({
         <StepWhere
           draft={draft}
           set={set}
-          serviceName={service.name}
+          service={service}
           onBack={() => setStep(1)}
           onNext={() => setStep(3)}
         />
@@ -268,7 +267,9 @@ function StepService({
         {[...services]
           .sort((a, b) => Number(b.category === "full") - Number(a.category === "full"))
           .map((s) => {
-            const p = s.pricing.find((x) => x.tier === DEFAULT_TIER);
+            const prices = s.pricing.map((p) => p.price);
+            const from = Math.min(...prices);
+            const varies = Math.max(...prices) > from;
             const selected = draft.serviceId === s.id;
             const es = lang === "es" ? serviceTranslations[s.id] : undefined;
             const isBestDeal = s.category === "full";
@@ -304,8 +305,13 @@ function StepService({
                       </span>
                       {es?.name ?? s.name}
                     </span>
-                    <span className="font-[family-name:var(--font-display)] text-lg font-extrabold">
-                      {p ? money(p.price) : b.tbd}
+                    <span className="shrink-0 font-[family-name:var(--font-display)] text-lg font-extrabold">
+                      {varies && (
+                        <span className="font-sans text-xs font-semibold text-muted">
+                          {t.services.startingAt}{" "}
+                        </span>
+                      )}
+                      {prices.length ? money(from) : b.tbd}
                     </span>
                   </div>
                   <p className="mt-1 text-sm text-muted">{es?.description ?? s.description}</p>
@@ -329,13 +335,13 @@ function StepService({
 function StepWhere({
   draft,
   set,
-  serviceName,
+  service,
   onBack,
   onNext,
 }: {
   draft: Draft;
   set: (p: Partial<Draft>) => void;
-  serviceName: string;
+  service: Service;
   onBack: () => void;
   onNext: () => void;
 }) {
@@ -430,7 +436,7 @@ function StepWhere({
       <h1 className="font-[family-name:var(--font-display)] text-2xl font-extrabold">
         {b.where}
       </h1>
-      <p className="mt-1 text-sm text-muted">{serviceName}</p>
+      <p className="mt-1 text-sm text-muted">{service.name}</p>
 
       <label htmlFor="bf-address" className="mt-5 block text-sm font-semibold">
         {b.addressLabel}
@@ -571,6 +577,39 @@ function StepWhere({
             />
           </div>
         </div>
+        <p id="bf-size" className="mt-3 text-xs text-muted">
+          {b.vehicleSize}
+          <Req />
+        </p>
+        <div role="radiogroup" aria-labelledby="bf-size" aria-required="true" className="mt-1 grid gap-2">
+          {CUSTOMER_TIERS.map((tier) => {
+            const price = service.pricing.find((p) => p.tier === tier)?.price;
+            return (
+              <label
+                key={tier}
+                className={`flex cursor-pointer items-center gap-3 rounded-[var(--radius-md)] border p-3 text-sm ${
+                  draft.tier === tier
+                    ? "border-link bg-accent/10 ring-1 ring-link"
+                    : "border-[var(--color-control)] bg-surface"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="bf-size"
+                  value={tier}
+                  checked={draft.tier === tier}
+                  onChange={() => set({ tier })}
+                  className="h-5 w-5 shrink-0 cursor-pointer accent-link"
+                />
+                <span className="flex-1">
+                  <span className="block font-semibold">{b.vehicleSizes[tier].label}</span>
+                  <span className="block text-xs text-muted">{b.vehicleSizes[tier].hint}</span>
+                </span>
+                {price !== undefined && <span className="font-bold">{money(price)}</span>}
+              </label>
+            );
+          })}
+        </div>
       </fieldset>
 
       <div className="mt-4 rounded-[var(--radius-md)] border border-danger/50 bg-danger/10 p-3 text-sm">
@@ -628,7 +667,7 @@ function StepWhen({
   const fetchSlots = () => {
     const qs = new URLSearchParams({
       serviceId: draft.serviceId!,
-      tier: DEFAULT_TIER,
+      tier: draft.tier!,
     });
     fetch(`/api/availability?${qs}`)
       .then((r) => r.json())
@@ -791,7 +830,7 @@ function StepConfirm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           serviceId: service.id,
-          tier: DEFAULT_TIER,
+          tier: draft.tier,
           addonIds: [],
           slotStart: draft.slotStart,
           address: draft.address,

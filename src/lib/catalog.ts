@@ -1,6 +1,24 @@
-import type { Addon, BusinessSettings, Service } from "./types";
+import type { Addon, BusinessSettings, Service, VehicleTier } from "./types";
 import { isSupabaseConfigured, supabaseAdmin } from "./supabase/server";
 import { memo } from "./memo";
+
+/**
+ * Dollars added to a package's starting price for bigger vehicles. The prices
+ * in the database (and /admin/website) are the starting price: coupes, sedans
+ * and 2-door trucks. Every price shown or charged comes from getServices(),
+ * which adds these. The same amounts apply to every package.
+ */
+const SIZE_SURCHARGE: Record<VehicleTier, number> = { sedan: 0, mid_suv: 5, large_suv: 10, xl: 10 };
+
+function withSizePricing(services: Service[]): Service[] {
+  return services.map((s) => ({
+    ...s,
+    pricing: s.pricing.map((p) => ({
+      ...p,
+      price: p.price + SIZE_SURCHARGE[p.tier],
+    })),
+  }));
+}
 
 /**
  * Static fallback that mirrors supabase/migrations/0003_seed.sql. Lets the
@@ -91,7 +109,7 @@ export const DEFAULT_SETTINGS: BusinessSettings = {
 
 /** Services + nested pricing, from DB when configured, else the seed fallback. */
 export async function getServices(): Promise<Service[]> {
-  if (!isSupabaseConfigured()) return FALLBACK_SERVICES;
+  if (!isSupabaseConfigured()) return withSizePricing(FALLBACK_SERVICES);
 
   const sb = supabaseAdmin();
   const { data, error } = await sb
@@ -100,9 +118,9 @@ export async function getServices(): Promise<Service[]> {
     .eq("active", true)
     .order("sort_order");
 
-  if (error || !data) return FALLBACK_SERVICES;
+  if (error || !data) return withSizePricing(FALLBACK_SERVICES);
 
-  return data.map((s) => ({
+  return withSizePricing(data.map((s) => ({
     id: s.id,
     name: s.name,
     description: s.description,
@@ -114,7 +132,7 @@ export async function getServices(): Promise<Service[]> {
       price: Number(p.price),
       duration_min: p.duration_min,
     })),
-  }));
+  })));
 }
 
 export async function getAddons(): Promise<Addon[]> {

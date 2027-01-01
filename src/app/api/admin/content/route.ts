@@ -129,8 +129,8 @@ export async function PUT(req: NextRequest) {
       if (!data?.length) return notInDb;
     }
     if (price !== undefined) {
-      // One price per package, applied to every vehicle-size tier — matches how
-      // the homepage shows a single price per service.
+      // The starting price, stored on every vehicle-size tier. The extra for
+      // bigger vehicles is added when prices are read (lib/catalog.ts).
       const { data, error } = await sb
         .from("service_pricing")
         .update({ price })
