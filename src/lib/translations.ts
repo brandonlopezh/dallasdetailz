@@ -195,7 +195,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       newPricing: "Nuevos precios",
       vehicle: "Vehículo",
       disclaimer:
-        "Precios vigentes desde el 1 de enero de 2027. Aceptamos solo efectivo.",
+        "Precios vigentes desde 1/1/2027. Aceptamos solo efectivo.",
       swipeHint: "Desliza para comparar →",
       bookThis: "Reservar esto",
       wantThis: "Quiero este servicio",

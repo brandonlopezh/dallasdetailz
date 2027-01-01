@@ -92,25 +92,25 @@ export default function HomeContent({ services }: HomeContentProps) {
           <h2 className="text-center font-[family-name:var(--font-display)] text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
             {t.services.heading}
           </h2>
-          {/* One sentence per line, so a line never breaks mid-sentence. */}
-          <p className="mx-auto mt-3 max-w-xl text-balance text-center text-xs text-muted sm:text-sm">
-            {t.services.disclaimer.split(/(?<=[.!?])\s+/).map((sentence, i) => (
-              <span key={i} className="block">
-                {sentence}{" "}
-              </span>
-            ))}
-          </p>
-          <div className="text-center">
+          <div className="mt-4 flex items-center justify-between gap-3">
+            {/* One sentence per line, so a line never breaks mid-sentence. */}
+            <p className="text-left text-xs text-muted sm:text-sm">
+              {t.services.disclaimer.split(/(?<=[.!?])\s+/).map((sentence, i) => (
+                <span key={i} className="block">
+                  {sentence}{" "}
+                </span>
+              ))}
+            </p>
             <button
               type="button"
               aria-haspopup="dialog"
               onClick={() => setPricingOpen(true)}
-              className="tap cursor-pointer px-3 text-sm font-semibold text-link underline underline-offset-4 hover:text-ink"
+              className="tap shrink-0 cursor-pointer text-right text-sm font-semibold text-link underline underline-offset-4 hover:text-ink"
             >
               {t.services.newPricing} <span aria-hidden="true">+</span>
             </button>
           </div>
-          <div className="no-scrollbar mt-2 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
+          <div className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
             {[...services]
               .sort((a, b) => Number(b.category === "full") - Number(a.category === "full"))
               .map((s) => {
