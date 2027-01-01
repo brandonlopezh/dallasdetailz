@@ -7,6 +7,7 @@ import CarWashPattern from "./CarWashPattern";
 import InstagramFeed from "./InstagramFeed";
 import Faq from "./Faq";
 import HeroReel from "./HeroReel";
+import VehicleSizeBanner from "./VehicleSizeBanner";
 import ServiceDetailsDialog from "./ServiceDetailsDialog";
 import InstagramIcon from "./icons/InstagramIcon";
 import MessageIcon from "./icons/MessageIcon";
@@ -90,9 +91,10 @@ export default function HomeContent({ services }: HomeContentProps) {
           <h2 className="text-center font-[family-name:var(--font-display)] text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
             {t.services.heading}
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-center text-muted">{t.services.disclaimer}</p>
-          <p className="mt-1 text-center text-xs text-muted sm:hidden">{t.services.swipeHint}</p>
-          <div className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
+          <VehicleSizeBanner services={services} />
+          <p className="mx-auto mt-3 max-w-xl text-balance text-center text-sm text-muted">{t.services.disclaimer}</p>
+          <p className="mt-4 text-center text-xs text-muted sm:hidden">{t.services.swipeHint}</p>
+          <div className="no-scrollbar mt-2 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
             {[...services]
               .sort((a, b) => Number(b.category === "full") - Number(a.category === "full"))
               .map((s) => {

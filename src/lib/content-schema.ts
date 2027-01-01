@@ -38,7 +38,7 @@ export const TEXT_GROUPS: FieldGroup[] = [
     title: "Services section",
     fields: [
       { path: "services.heading", label: "Heading", kind: "text" },
-      { path: "services.disclaimer", label: "Note under heading", kind: "text" },
+      { path: "services.disclaimer", label: "Note under size prices", kind: "text" },
     ],
   },
   {
