@@ -92,9 +92,9 @@ export default function HomeContent({ services }: HomeContentProps) {
           <h2 className="text-center font-[family-name:var(--font-display)] text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
             {t.services.heading}
           </h2>
-          <div className="mt-4 flex items-center justify-between gap-3">
+          <div className="mt-3 flex items-center justify-center gap-3 text-xs sm:gap-4 sm:text-sm">
             {/* One sentence per line, so a line never breaks mid-sentence. */}
-            <p className="text-left text-xs text-muted sm:text-sm">
+            <p className="text-left text-muted">
               {t.services.disclaimer.split(/(?<=[.!?])\s+/).map((sentence, i) => (
                 <span key={i} className="block">
                   {sentence}{" "}
@@ -105,9 +105,11 @@ export default function HomeContent({ services }: HomeContentProps) {
               type="button"
               aria-haspopup="dialog"
               onClick={() => setPricingOpen(true)}
-              className="tap shrink-0 cursor-pointer text-right text-sm font-semibold text-link underline underline-offset-4 hover:text-ink"
+              className="tap shrink-0 cursor-pointer font-semibold text-link hover:text-ink"
             >
-              {t.services.newPricing} <span aria-hidden="true">+</span>
+              <span className="block border-l border-border py-1.5 pl-3 underline underline-offset-4 sm:pl-4">
+                {t.services.newPricing} <span aria-hidden="true">+</span>
+              </span>
             </button>
           </div>
           <div className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
