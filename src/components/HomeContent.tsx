@@ -105,7 +105,7 @@ export default function HomeContent({ services }: HomeContentProps) {
               type="button"
               aria-haspopup="dialog"
               onClick={() => setPricingOpen(true)}
-              className="tap cursor-pointer px-3 font-semibold text-link underline underline-offset-4 hover:text-ink"
+              className="tap cursor-pointer px-3 text-sm font-semibold text-link underline underline-offset-4 hover:text-ink"
             >
               {t.services.newPricing} <span aria-hidden="true">+</span>
             </button>
