@@ -125,8 +125,8 @@ export default function HomeContent({ services }: HomeContentProps) {
               const valueLine =
                 isBestDeal && FULL_DETAIL_VALUE > priceFrom(s)
                   ? lang === "es"
-                    ? `¡Un valor de ${money(FULL_DETAIL_VALUE)} por la mitad del precio!`
-                    : `A ${money(FULL_DETAIL_VALUE)} value for half the price!`
+                    ? `Un valor de ${money(FULL_DETAIL_VALUE)}, desde ${money(priceFrom(s))}.`
+                    : `A ${money(FULL_DETAIL_VALUE)} value, starting at ${money(priceFrom(s))}.`
                   : null;
               return (
                 <div
