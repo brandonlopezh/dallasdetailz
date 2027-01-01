@@ -10,7 +10,7 @@ export interface BookingText {
   modalTitle: string;
   close: string;
   stepsLabel: string;
-  steps: [string, string, string, string];
+  steps: [string, string, string, string, string];
   back: string;
   next: string;
   chooseService: string;
@@ -70,7 +70,7 @@ export const BOOKING_TEXT: Record<Lang, BookingText> = {
     modalTitle: "Book a detail",
     close: "Close booking form",
     stepsLabel: "Booking steps",
-    steps: ["Service", "Where", "When", "Your info"],
+    steps: ["Service", "Vehicle", "Where", "When", "Your info"],
     back: "Back",
     next: "Continue",
     chooseService: "Choose your service",
@@ -138,7 +138,7 @@ export const BOOKING_TEXT: Record<Lang, BookingText> = {
     modalTitle: "Reserva un detallado",
     close: "Cerrar formulario de reserva",
     stepsLabel: "Pasos de la reserva",
-    steps: ["Servicio", "Dónde", "Cuándo", "Tus datos"],
+    steps: ["Servicio", "Vehículo", "Dónde", "Cuándo", "Tus datos"],
     back: "Atrás",
     next: "Continuar",
     chooseService: "Elige tu servicio",

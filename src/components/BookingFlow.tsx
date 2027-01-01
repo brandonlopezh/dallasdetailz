@@ -10,8 +10,8 @@ import { looksLikeStreetAddress, type AddressStatus } from "@/lib/address";
 import { useLanguage } from "./LanguageProvider";
 import TurnstileWidget, { TURNSTILE_ON } from "./TurnstileWidget";
 
-// Simplified flow: no add-ons. Three services, address + vehicle (its size
-// sets the price), time, then a request
+// Simplified flow: no add-ons. Three services, vehicle (its size sets the
+// price), address, time, then a request
 // (not an instant confirmation) goes to the brothers for approval.
 const STORAGE_KEY = "dd-booking-v2";
 
@@ -80,7 +80,7 @@ export default function BookingFlow({
 }: {
   /** Services already loaded by the page, so the form shows without a fetch. */
   initialServices?: Service[];
-  /** Preselects a service (and skips straight to "Where & when"). */
+  /** Preselects a service (and skips straight to the vehicle step). */
   initialServiceId?: string;
   /** Called by the confirmation screen's Done button (closes the popup). */
   onDone?: () => void;
@@ -134,7 +134,7 @@ export default function BookingFlow({
         />
       )}
       {step === 2 && service && (
-        <StepWhere
+        <StepVehicle
           draft={draft}
           set={set}
           service={service}
@@ -143,7 +143,7 @@ export default function BookingFlow({
         />
       )}
       {step === 3 && service && (
-        <StepWhen
+        <StepWhere
           draft={draft}
           set={set}
           serviceName={service.name}
@@ -151,13 +151,22 @@ export default function BookingFlow({
           onNext={() => setStep(4)}
         />
       )}
-      {step === 4 && service && pricing && (
+      {step === 4 && service && (
+        <StepWhen
+          draft={draft}
+          set={set}
+          serviceName={service.name}
+          onBack={() => setStep(3)}
+          onNext={() => setStep(5)}
+        />
+      )}
+      {step === 5 && service && pricing && (
         <StepConfirm
           draft={draft}
           set={set}
           service={service}
           price={pricing.price}
-          onBack={() => setStep(3)}
+          onBack={() => setStep(4)}
           onDone={onDone}
         />
       )}
@@ -169,7 +178,7 @@ function Stepper({ step, onGo }: { step: number; onGo: (n: number) => void }) {
   const b = useBookingText();
   const labels = b.steps;
   return (
-    <ol className="mb-6 flex items-start gap-2" aria-label={b.stepsLabel}>
+    <ol className="mb-6 flex items-start gap-1 sm:gap-2" aria-label={b.stepsLabel}>
       {labels.map((l, i) => {
         const n = i + 1;
         const done = n < step;
@@ -182,7 +191,7 @@ function Stepper({ step, onGo }: { step: number; onGo: (n: number) => void }) {
               }`}
             />
             <span
-              className={`flex items-center gap-1 text-xs ${
+              className={`flex flex-col text-[11px] leading-tight sm:flex-row sm:items-center sm:gap-1 sm:text-xs ${
                 current ? "font-bold text-ink" : done ? "font-semibold text-link" : "text-muted"
               }`}
             >
@@ -192,7 +201,7 @@ function Stepper({ step, onGo }: { step: number; onGo: (n: number) => void }) {
           </>
         );
         return (
-          <li key={l} className="flex-1" aria-current={current ? "step" : undefined}>
+          <li key={l} className="min-w-0 flex-1" aria-current={current ? "step" : undefined}>
             {done ? (
               <button
                 type="button"
@@ -236,7 +245,7 @@ function BackBtn({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="tap rounded-[var(--radius-md)] border border-[var(--color-control)] px-5 font-semibold text-muted hover:text-ink"
+      className="tap shrink-0 rounded-[var(--radius-md)] border border-[var(--color-control)] px-5 font-semibold text-muted hover:text-ink"
     >
       {b.back}
     </button>
@@ -331,8 +340,8 @@ function StepService({
   );
 }
 
-// STEP 2 — where ----------------------------------------------------------
-function StepWhere({
+// STEP 2 — vehicle --------------------------------------------------------
+function StepVehicle({
   draft,
   set,
   service,
@@ -342,6 +351,119 @@ function StepWhere({
   draft: Draft;
   set: (p: Partial<Draft>) => void;
   service: Service;
+  onBack: () => void;
+  onNext: () => void;
+}) {
+  const b = useBookingText();
+  return (
+    <section className="pb-4">
+      <h1 className="font-[family-name:var(--font-display)] text-2xl font-extrabold">
+        {b.vehicleHeading}
+      </h1>
+      <p className="mt-1 text-sm text-muted">{service.name}</p>
+
+      <div className="mt-5 grid grid-cols-[5.5rem_1fr_1fr] gap-2">
+        <div>
+          <label htmlFor="bf-vyear" className="text-xs text-muted">
+            {b.vehicleYear}
+            <Req />
+          </label>
+          <input
+            id="bf-vyear"
+            className="input mt-1"
+            inputMode="numeric"
+            maxLength={4}
+            required
+            placeholder={b.vehicleYearPlaceholder}
+            value={draft.vehicleYear}
+            onChange={(e) => set({ vehicleYear: e.target.value.replace(/\D/g, "") })}
+          />
+        </div>
+        <div>
+          <label htmlFor="bf-vmake" className="text-xs text-muted">
+            {b.vehicleMake}
+            <Req />
+          </label>
+          <input
+            id="bf-vmake"
+            className="input mt-1"
+            required
+            placeholder={b.vehicleMakePlaceholder}
+            value={draft.vehicleMake}
+            onChange={(e) => set({ vehicleMake: e.target.value })}
+          />
+        </div>
+        <div>
+          <label htmlFor="bf-vmodel" className="text-xs text-muted">
+            {b.vehicleModel}
+            <Req />
+          </label>
+          <input
+            id="bf-vmodel"
+            className="input mt-1"
+            required
+            placeholder={b.vehicleModelPlaceholder}
+            value={draft.vehicleModel}
+            onChange={(e) => set({ vehicleModel: e.target.value })}
+          />
+        </div>
+      </div>
+      <p id="bf-size" className="mt-4 text-xs text-muted">
+        {b.vehicleSize}
+        <Req />
+      </p>
+      <div role="radiogroup" aria-labelledby="bf-size" aria-required="true" className="mt-1 grid gap-2">
+        {CUSTOMER_TIERS.map((tier) => {
+          const price = service.pricing.find((p) => p.tier === tier)?.price;
+          return (
+            <label
+              key={tier}
+              className={`flex cursor-pointer items-center gap-3 rounded-[var(--radius-md)] border p-3 text-sm ${
+                draft.tier === tier
+                  ? "border-link bg-accent/10 ring-1 ring-link"
+                  : "border-[var(--color-control)] bg-surface"
+              }`}
+            >
+              <input
+                type="radio"
+                name="bf-size"
+                value={tier}
+                checked={draft.tier === tier}
+                onChange={() => set({ tier })}
+                className="h-5 w-5 shrink-0 cursor-pointer accent-link"
+              />
+              <span className="flex-1">
+                <span className="block font-semibold">{b.vehicleSizes[tier].label}</span>
+                <span className="block text-xs text-muted">{b.vehicleSizes[tier].hint}</span>
+              </span>
+              {price !== undefined && <span className="font-bold">{money(price)}</span>}
+            </label>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 flex gap-3">
+        <BackBtn onClick={onBack} />
+        <PrimaryBtn onClick={onNext} disabled={!vehicleComplete(draft)}>
+          {b.next}
+        </PrimaryBtn>
+      </div>
+      <InputStyles />
+    </section>
+  );
+}
+
+// STEP 3 — where ----------------------------------------------------------
+function StepWhere({
+  draft,
+  set,
+  serviceName,
+  onBack,
+  onNext,
+}: {
+  draft: Draft;
+  set: (p: Partial<Draft>) => void;
+  serviceName: string;
   onBack: () => void;
   onNext: () => void;
 }) {
@@ -436,7 +558,7 @@ function StepWhere({
       <h1 className="font-[family-name:var(--font-display)] text-2xl font-extrabold">
         {b.where}
       </h1>
-      <p className="mt-1 text-sm text-muted">{service.name}</p>
+      <p className="mt-1 text-sm text-muted">{serviceName}</p>
 
       <label htmlFor="bf-address" className="mt-5 block text-sm font-semibold">
         {b.addressLabel}
@@ -529,89 +651,6 @@ function StepWhere({
         )}
       </div>
 
-      <fieldset className="mt-5">
-        <legend className="text-sm font-semibold">{b.vehicleHeading}</legend>
-        <div className="mt-1 grid grid-cols-[5.5rem_1fr_1fr] gap-2">
-          <div>
-            <label htmlFor="bf-vyear" className="text-xs text-muted">
-              {b.vehicleYear}
-              <Req />
-            </label>
-            <input
-              id="bf-vyear"
-              className="input mt-1"
-              inputMode="numeric"
-              maxLength={4}
-              required
-              placeholder={b.vehicleYearPlaceholder}
-              value={draft.vehicleYear}
-              onChange={(e) => set({ vehicleYear: e.target.value.replace(/\D/g, "") })}
-            />
-          </div>
-          <div>
-            <label htmlFor="bf-vmake" className="text-xs text-muted">
-              {b.vehicleMake}
-              <Req />
-            </label>
-            <input
-              id="bf-vmake"
-              className="input mt-1"
-              required
-              placeholder={b.vehicleMakePlaceholder}
-              value={draft.vehicleMake}
-              onChange={(e) => set({ vehicleMake: e.target.value })}
-            />
-          </div>
-          <div>
-            <label htmlFor="bf-vmodel" className="text-xs text-muted">
-              {b.vehicleModel}
-              <Req />
-            </label>
-            <input
-              id="bf-vmodel"
-              className="input mt-1"
-              required
-              placeholder={b.vehicleModelPlaceholder}
-              value={draft.vehicleModel}
-              onChange={(e) => set({ vehicleModel: e.target.value })}
-            />
-          </div>
-        </div>
-        <p id="bf-size" className="mt-3 text-xs text-muted">
-          {b.vehicleSize}
-          <Req />
-        </p>
-        <div role="radiogroup" aria-labelledby="bf-size" aria-required="true" className="mt-1 grid gap-2">
-          {CUSTOMER_TIERS.map((tier) => {
-            const price = service.pricing.find((p) => p.tier === tier)?.price;
-            return (
-              <label
-                key={tier}
-                className={`flex cursor-pointer items-center gap-3 rounded-[var(--radius-md)] border p-3 text-sm ${
-                  draft.tier === tier
-                    ? "border-link bg-accent/10 ring-1 ring-link"
-                    : "border-[var(--color-control)] bg-surface"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="bf-size"
-                  value={tier}
-                  checked={draft.tier === tier}
-                  onChange={() => set({ tier })}
-                  className="h-5 w-5 shrink-0 cursor-pointer accent-link"
-                />
-                <span className="flex-1">
-                  <span className="block font-semibold">{b.vehicleSizes[tier].label}</span>
-                  <span className="block text-xs text-muted">{b.vehicleSizes[tier].hint}</span>
-                </span>
-                {price !== undefined && <span className="font-bold">{money(price)}</span>}
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
-
       <div className="mt-4 rounded-[var(--radius-md)] border border-danger/50 bg-danger/10 p-3 text-sm">
         <span className="font-semibold text-danger-text">{b.requiredLabel}</span> {b.requiredBody}
       </div>
@@ -635,7 +674,7 @@ function StepWhere({
         <BackBtn onClick={onBack} />
         <PrimaryBtn
           onClick={onNext}
-          disabled={!addressOk || !vehicleComplete(draft) || !draft.accessConfirmed}
+          disabled={!addressOk || !draft.accessConfirmed}
         >
           {b.next}
         </PrimaryBtn>
@@ -645,7 +684,7 @@ function StepWhere({
   );
 }
 
-// STEP 3 — when -------------------------------------------------------------
+// STEP 4 — when -------------------------------------------------------------
 function StepWhen({
   draft,
   set,
@@ -784,7 +823,7 @@ function StepWhen({
   );
 }
 
-// STEP 4 — your info / request to book ---------------------------------------
+// STEP 5 — your info / request to book ---------------------------------------
 function StepConfirm({
   draft,
   set,
