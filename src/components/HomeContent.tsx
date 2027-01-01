@@ -110,7 +110,6 @@ export default function HomeContent({ services }: HomeContentProps) {
               {t.services.newPricing} <span aria-hidden="true">+</span>
             </button>
           </div>
-          <p className="mt-1 text-center text-xs text-muted sm:hidden">{t.services.swipeHint}</p>
           <div className="no-scrollbar mt-2 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0">
             {[...services]
               .sort((a, b) => Number(b.category === "full") - Number(a.category === "full"))
@@ -233,6 +232,7 @@ export default function HomeContent({ services }: HomeContentProps) {
               );
             })}
           </div>
+          <p className="mt-3 text-center text-xs text-muted sm:hidden">{t.services.swipeHint}</p>
         </div>
       </section>
     ),
