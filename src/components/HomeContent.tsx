@@ -92,7 +92,14 @@ export default function HomeContent({ services }: HomeContentProps) {
           <h2 className="text-center font-[family-name:var(--font-display)] text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
             {t.services.heading}
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-balance text-center text-muted">{t.services.disclaimer}</p>
+          {/* One sentence per line, so a line never breaks mid-sentence. */}
+          <p className="mx-auto mt-3 max-w-xl text-balance text-center text-xs text-muted sm:text-sm">
+            {t.services.disclaimer.split(/(?<=[.!?])\s+/).map((sentence, i) => (
+              <span key={i} className="block">
+                {sentence}{" "}
+              </span>
+            ))}
+          </p>
           <div className="text-center">
             <button
               type="button"
