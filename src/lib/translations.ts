@@ -34,7 +34,8 @@ export interface Translations {
     heading: string;
     startingAt: string;
     sizeHeading: string;
-    sizeBase: string;
+    newPricing: string;
+    vehicle: string;
     disclaimer: string;
     swipeHint: string;
     bookThis: string;
@@ -82,7 +83,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       heading: "Service you can trust",
       startingAt: "Starting at",
       sizeHeading: "Price by vehicle size",
-      sizeBase: "Starting price",
+      newPricing: "New pricing",
+      vehicle: "Vehicle",
       disclaimer:
         "Prices effective January 1, 2027. We accept cash only.",
       swipeHint: "Swipe to compare →",
@@ -190,7 +192,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       heading: "Servicio en el que puedes confiar",
       startingAt: "Desde",
       sizeHeading: "Precio según el tamaño del vehículo",
-      sizeBase: "Precio inicial",
+      newPricing: "Nuevos precios",
+      vehicle: "Vehículo",
       disclaimer:
         "Precios vigentes desde el 1 de enero de 2027. Aceptamos solo efectivo.",
       swipeHint: "Desliza para comparar →",

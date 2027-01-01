@@ -1,14 +1,15 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import { useDialog } from "@/lib/useDialog";
 
-/** Small popup listing what a service includes. */
+/** Small popup listing what a service includes, or any other content passed as children. */
 export default function ServiceDetailsDialog({
   title,
   heading,
   items,
   groups,
+  children,
   closeLabel,
   onClose,
 }: {
@@ -18,6 +19,8 @@ export default function ServiceDetailsDialog({
   items?: string[];
   /** Or several labeled checklists (e.g. a package made of other services). */
   groups?: { title: string; items: string[] }[];
+  /** Shown instead of a checklist, in a wider popup. */
+  children?: ReactNode;
   closeLabel: string;
   onClose: () => void;
 }) {
@@ -39,7 +42,9 @@ export default function ServiceDetailsDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-[var(--radius-lg)] border border-border bg-base p-6 text-ink shadow-2xl"
+        className={`relative max-h-[calc(100dvh-2rem)] w-full overflow-y-auto rounded-[var(--radius-lg)] border border-border bg-base text-ink shadow-2xl ${
+          children ? "max-w-2xl p-4 sm:p-6" : "max-w-sm p-6"
+        }`}
       >
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -60,7 +65,7 @@ export default function ServiceDetailsDialog({
             <span aria-hidden="true">✕</span>
           </button>
         </div>
-        {(groups ?? [{ title: "", items: items ?? [] }]).map((g) => (
+        {children ?? (groups ?? [{ title: "", items: items ?? [] }]).map((g) => (
           <div key={g.title} className="mt-4">
             {g.title && (
               <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-ink">
