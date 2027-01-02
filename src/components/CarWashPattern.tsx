@@ -105,7 +105,9 @@ const PLACED = Array.from({ length: COLS * ROWS }, (_, i) => {
     size: 26 + Math.round(rand() * 18),
     rotate: Math.round(rand() * 60 - 30),
   };
-});
+  // Every fifth icon is left out (20% fewer). With 7 columns the gaps fall
+  // diagonally, so no row or column looks empty.
+}).filter((_, i) => i % 5 !== 4);
 
 export default function CarWashPattern() {
   return (
